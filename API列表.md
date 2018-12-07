@@ -54,6 +54,32 @@ export class Server {
 }
 ```
 
+> 2. 中间件辅助
+```typescript
+// 中间件的注入范围
+interface IMiddlewaresScope<T = IContext> {
+  // 当前范围的手工注入器
+  injector: InjectService;
+  // 全局配置容器
+  configs: Configs;
+  // koa上下文对象
+  ctx: T;
+  // koa 下一个中间件调用
+  next: () => Promise<void>;
+}
+
+// 创建具有依赖注入能力的中间件
+function injectScope<T extends IContext = IContext>(middleware: ProvideInvoker<T>): Koa.Middleware;
+```
+
+> 3. 配置生成器
+```typescript
+// 生成一个运行时options
+function createOptions<T>(key: string): ConfigToken<T>;
+// 生成一个与从config.*.js映射的options
+function createConfig<T>(key: string): ConfigToken<T>;
+```
+
 ### 装饰器
 
 > 1. 定义控制器
