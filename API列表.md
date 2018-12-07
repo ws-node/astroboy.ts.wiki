@@ -48,6 +48,8 @@ interface ParamsOptions {
 @FromBody(options: Partial<ParamsOptions>): ParamsFactory;
 ```
 
+> still in working...
+
 ------
 
 ## @bonbons/di
