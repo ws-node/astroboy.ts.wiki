@@ -1,11 +1,3 @@
-## @bonbons/di
-
-无
-
-## astroboy-router
-
-所有
-
 ## astroboy.ts
 
 ### 装饰器
@@ -26,3 +18,15 @@
 ```
 * 参数 configs.type? `enum InjectScope` 注入类型，枚举
 * 参数 configs.token? `Class` provider令牌
+
+------
+
+## @bonbons/di
+
+无
+
+------
+
+## astroboy-router
+
+所有
