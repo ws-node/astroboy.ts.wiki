@@ -34,7 +34,7 @@ interface IInjectableConfigs {
 ```typescript
 interface ParamsOptions {
   // 转换函数
-  transform:(value: any)=> any;
+  transform: (value: any)=> any;
   // 使用静态类型安全
   useStatic: boolean;
 }
