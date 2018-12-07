@@ -35,13 +35,13 @@ export class Server {
   scoped<TToken, TImplement>(token: AbstractType<TToken>, srv: ImplementFactory<TImplement>): this;
 
   // 使用一个class注册一个全局单例服务
-  public singleton<TInject>(srv: Constructor<TInject>): this;
+  singleton<TInject>(srv: Constructor<TInject>): this;
   // 重载1: 使用provider和实现类注册一个全局单例服务
-  public singleton<TToken, TImplement>(token: AbstractType<TToken>, srv: ImplementType<TImplement>): this;
+  singleton<TToken, TImplement>(token: AbstractType<TToken>, srv: ImplementType<TImplement>): this;
   // 重载2: 使用provider和工厂方法注册一个全局单例服务
-  public singleton<TToken, TImplement>(token: AbstractType<TToken>, srv: ImplementFactory<TImplement>): this;
+  singleton<TToken, TImplement>(token: AbstractType<TToken>, srv: ImplementFactory<TImplement>): this;
   // 重载3: 使用provider和已经存在的对象注册一个全局单例服务
-  public singleton<TToken, TImplement>(token: AbstractType<TToken>, srv: TImplement): this;
+  singleton<TToken, TImplement>(token: AbstractType<TToken>, srv: TImplement): this;
 
   // 启动app
   // * onStart： 启动回调
