@@ -10,14 +10,43 @@
 
 > 2. 定义可注入服务
 ```typescript
-@Injectable(): ServiceFactory;
-@Injectable(configs: Partial<{
+interface IInjectableConfigs {
+  // 注入类型，枚举 
   type: InjectScope,
+  // provider令牌
   token: InjectToken
-}>): ServiceFactory;
+}
+
+@Injectable(): ServiceFactory;
+@Injectable(configs: Partial<IInjectableConfigs>): ServiceFactory;
 ```
-* 参数 configs.type? `enum InjectScope` 注入类型，枚举
-* 参数 configs.token? `Class` provider令牌
+
+> 3. 定义路由
+```typescript
+@Index(path: string[]): RouteFactory;
+@GET(path: string): RouteFactory;
+@POST(path: string): RouteFactory;
+@PUT(path: string): RouteFactory;
+@DELETE(path: string): RouteFactory;
+```
+
+> 4. 定义参数
+```typescript
+interface ParamsOptions {
+  // 转换函数
+  transform: ParamsResolver;
+  // 使用静态类型安全
+  useStatic: boolean;
+}
+
+// 定义路由params
+@FromParams(): ParamsFactory;
+@FromParams(options: Partial<ParamsOptions>): ParamsFactory;
+
+// 定义路由body
+@FromBody(): ParamsFactory;
+@FromBody(options: Partial<ParamsOptions>): ParamsFactory;
+```
 
 ------
 
