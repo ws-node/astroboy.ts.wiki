@@ -1,10 +1,11 @@
 ### Configs
 
-> 1. ENV
+> 1. ENV - 定义astroboy.ts框架行为的配置
 ```typescript
 interface IENV {
   /** 是否打印astroboy.ts的记录日志 */
   showTrace: boolean;
+  /** 决定依赖解析的模式，默认是native */
   diType: "native" | "proxy";
 }
 
