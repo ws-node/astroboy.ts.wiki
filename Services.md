@@ -3,8 +3,8 @@
 > 1. Context
 ```typescript
 // 基础上下文服务
-class Context<T extends Partial<Koa.Context> = {}> {
-  readonly ctx: IContext & T;
+class Context<T extends IContext> = {}> {
+  readonly ctx: T;
 }
 ```
 
@@ -31,14 +31,14 @@ class InjectService {
 > 4. AstroboyContext
 ```typescript
 // astroboy 基础上下文
-class AstroboyContext<T extends Partial<IContext> = {}> {
+class AstroboyContext<T = IContext, A = Koa.Application, C = any> {
 
   /** BaseClass.ctx */
-  readonly ctx: IContext & T;
+  readonly ctx: T;
   /** BaseClass.app */
-  readonly app: Koa.Application;
+  readonly app: A;
   /** BaseClass.config */
-  readonly config: any;
+  readonly config: C;
 
   getConfig(...args: any[]): any;
 
