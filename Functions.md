@@ -47,6 +47,20 @@ function createConfig<T>(key: string): ConfigToken<T>;
 function createInjectMixin<T extends object>(target: T, depts: string[]): T;
 ```
 
+> 4. 路由预处理函数
+```typescript
+interface IPreProcess {
+  /** 是否自动生成2.0的routers，默认：`false` */
+  routerAutoBuild: boolean;
+  /** 是否强制刷新2.0的routers，默认：`false` */
+  routerAlwaysBuild: boolean;
+  /** 整个项目的url前缀，默认：`'/'` */
+  routerRoot: string;
+}
+
+function initRouters(configs: Partial<IPreProcess>): void;
+```
+
 ------
 
 ## @bonbons/di
