@@ -58,7 +58,7 @@ interface IPreProcess {
   routerRoot: string;
 }
 
-function initRouters(configs: Partial<IPreProcess>): void;
+function preInitFn(configs: Partial<IPreProcess>): void;
 ```
 
 ------
